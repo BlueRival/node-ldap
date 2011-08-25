@@ -1,0 +1,21 @@
+{
+  "name": "ldap",
+  "version": "0.11.0",
+  "author": "Mark Cavage <mcavage@gmail.com>",
+  "description": "LDAP client and server APIs",
+  "main": "lib/index.js",
+  "engines": {
+    "node": ">=0.4.10"
+  },
+  "dependencies": {
+    "asn1": "~0.1.5",
+    "buffertools": "~1.0.3",
+    "sprintf": "~0.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlueRival/node-ldap.git"
+  },
+  "homepage": "https://bluerival.com/oss/ldap",
+  "bugs": "https://github.com/BlueRival/node-ldap/issues"
+}
