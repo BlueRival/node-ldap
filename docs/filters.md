@@ -1,12 +1,12 @@
 ---
-title: ldapjs
+title: Filters API | ldapjs
 markdown2extras: wiki-tables
 logo-color: green
 logo-font-family: google:Aldrich, Verdana, sans-serif
 header-font-family: google:Aldrich, Verdana, sans-serif
 ---
 
-# Overview
+# ldapjs Filters API
 
 This document covers the ldapjs filters API and assumes that you are familiar
 with LDAP. If you're not, read the [guide](http://ldapjs.org/guide.html) first.
@@ -204,12 +204,12 @@ the filters in the `filters` array.
       filters: [
         new EqualityFilter({
           attribute: 'cn',
-	  value: 'foo'
+          value: 'foo'
         }),
-	new EqualityFilter({
+        new EqualityFilter({
           attribute: 'sn',
-	  value: 'bar'
-	})
+          value: 'bar'
+        })
       ]
     });
 
@@ -234,12 +234,12 @@ of the filters in the `filters` array.
       filters: [
         new EqualityFilter({
           attribute: 'cn',
-	  value: 'foo'
+          value: 'foo'
         }),
-	new EqualityFilter({
+        new EqualityFilter({
           attribute: 'sn',
-	  value: 'bar'
-	})
+          value: 'bar'
+        })
       ]
     });
 
@@ -263,7 +263,7 @@ the filter in the `filter` property.
     var f = new NotFilter({
       filter: new EqualityFilter({
           attribute: 'cn',
-	  value: 'foo'
+          value: 'foo'
         })
     });
 
