@@ -1,11 +1,11 @@
 {
   "name": "ldap",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
   "engines": {
-    "node": ">=0.4.10"
+    "node": ">=0.4"
   },
   "dependencies": {
     "asn1": "~0.1.5",
