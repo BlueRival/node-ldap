@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.11.2",
+  "version": "0.11.3",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
@@ -10,6 +10,7 @@
   "dependencies": {
     "asn1": "~0.1.5",
     "buffertools": "~1.0.3",
+    "dtrace-provider": "~0.0.3",
     "sprintf": "~0.1.1"
   },
   "repository": {
