@@ -77,19 +77,29 @@ test('setup', function(t) {
 
   server.search(SUFFIX, function(req, res, next) {
 
-    if (!req.dn.equals('cn=ref,' + SUFFIX)) {
+    if (req.dn.equals('cn=ref,' + SUFFIX)) {
+      res.send(res.createSearchReference('ldap://localhost'));
+    } else if (req.dn.equals('cn=bin,' + SUFFIX)) {
+      res.send(res.createSearchEntry({
+        objectName: req.dn,
+        attributes: {
+          'foo;binary': 'wr0gKyDCvCA9IMK+',
+          'gb18030': new Buffer([0xB5, 0xE7, 0xCA, 0xD3, 0xBB, 0xFA]),
+          'objectclass': 'binary'
+        }
+      }));
+    } else {
       var e = res.createSearchEntry({
         objectName: req.dn,
         attributes: {
           cn: ['unit', 'test'],
-          sn: 'testy'
+          SN: 'testy'
         }
       });
       res.send(e);
       res.send(e);
-    } else {
-      res.send(res.createSearchReference('ldap://localhost'));
     }
+
 
     res.end();
     return next();
@@ -345,6 +355,8 @@ test('search basic', function(t) {
       t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX);
       t.ok(entry.attributes);
       t.ok(entry.attributes.length);
+      t.equal(entry.attributes[0].type, 'cn');
+      t.equal(entry.attributes[1].type, 'SN');
       t.ok(entry.object);
       gotEntry++;
     });
@@ -415,6 +427,114 @@ test('search empty attribute', function(t) {
       t.ok(res instanceof ldap.SearchResponse);
       t.equal(res.status, 0);
       t.equal(gotEntry, 1);
+      t.end();
+    });
+  });
+});
+
+
+test('GH-21 binary attributes', function(t) {
+  client.search('cn=bin, ' + SUFFIX, '(objectclass=*)', function(err, res) {
+    t.ifError(err);
+    t.ok(res);
+    var gotEntry = 0;
+    var expect = new Buffer('\u00bd + \u00bc = \u00be', 'utf8');
+    var expect2 = new Buffer([0xB5, 0xE7, 0xCA, 0xD3, 0xBB, 0xFA]);
+    res.on('searchEntry', function(entry) {
+      t.ok(entry);
+      t.ok(entry instanceof ldap.SearchEntry);
+      t.equal(entry.dn.toString(), 'cn=bin, ' + SUFFIX);
+      t.ok(entry.attributes);
+      t.ok(entry.attributes.length);
+      t.equal(entry.attributes[0].type, 'foo;binary');
+      t.equal(entry.attributes[0].vals[0], expect.toString('base64'));
+      t.equal(entry.attributes[0].buffers[0].toString('base64'),
+              expect.toString('base64'));
+
+      t.ok(entry.attributes[1].type, 'gb18030');
+      t.equal(entry.attributes[1].buffers.length, 1);
+      t.equal(expect2.length, entry.attributes[1].buffers[0].length);
+      for (var i = 0; i < expect2.length; i++)
+        t.equal(expect2[i], entry.attributes[1].buffers[0][i]);
+
+      t.ok(entry.object);
+      gotEntry++;
+    });
+    res.on('error', function(err) {
+      t.fail(err);
+    });
+    res.on('end', function(res) {
+      t.ok(res);
+      t.ok(res instanceof ldap.SearchResponse);
+      t.equal(res.status, 0);
+      t.equal(gotEntry, 1);
+      t.end();
+    });
+  });
+});
+
+
+test('GH-23 case insensitive attribute filtering', function(t) {
+  var opts = {
+    filter: '(objectclass=*)',
+    attributes: ['Cn']
+  };
+  client.search('cn=test, ' + SUFFIX, opts, function(err, res) {
+    t.ifError(err);
+    t.ok(res);
+    var gotEntry = 0;
+    res.on('searchEntry', function(entry) {
+      t.ok(entry);
+      t.ok(entry instanceof ldap.SearchEntry);
+      t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX);
+      t.ok(entry.attributes);
+      t.ok(entry.attributes.length);
+      t.equal(entry.attributes[0].type, 'cn');
+      t.ok(entry.object);
+      gotEntry++;
+    });
+    res.on('error', function(err) {
+      t.fail(err);
+    });
+    res.on('end', function(res) {
+      t.ok(res);
+      t.ok(res instanceof ldap.SearchResponse);
+      t.equal(res.status, 0);
+      t.equal(gotEntry, 2);
+      t.end();
+    });
+  });
+});
+
+
+test('GH-24 attribute selection of *', function(t) {
+  var opts = {
+    filter: '(objectclass=*)',
+    attributes: ['*']
+  };
+  client.search('cn=test, ' + SUFFIX, opts, function(err, res) {
+    t.ifError(err);
+    t.ok(res);
+    var gotEntry = 0;
+    res.on('searchEntry', function(entry) {
+      t.ok(entry);
+      t.ok(entry instanceof ldap.SearchEntry);
+      t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX);
+      t.ok(entry.attributes);
+      t.ok(entry.attributes.length);
+      t.equal(entry.attributes[0].type, 'cn');
+      t.equal(entry.attributes[1].type, 'SN');
+      t.ok(entry.object);
+      gotEntry++;
+    });
+    res.on('error', function(err) {
+      t.fail(err);
+    });
+    res.on('end', function(res) {
+      t.ok(res);
+      t.ok(res instanceof ldap.SearchResponse);
+      t.equal(res.status, 0);
+      t.equal(gotEntry, 2);
       t.end();
     });
   });
