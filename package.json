@@ -1,9 +1,13 @@
 {
   "name": "ldap",
-  "version": "0.12.4",
+  "version": "0.12.5",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
+  "directories": {
+    "bin": "./bin",
+    "lib": "./lib"
+  },
   "engines": {
     "node": ">=0.4"
   },
