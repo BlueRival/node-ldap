@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.12.2",
+  "version": "0.12.3",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
