@@ -324,6 +324,23 @@ test('modify array success', function(t) {
 });
 
 
+test('modify change plain object success (GH-31)', function(t) {
+  var change = {
+    type: 'replace',
+    modification: {
+      cn: 'test',
+      sn: 'bar'
+    }
+  };
+  client.modify('cn=modify, ' + SUFFIX, change, function(err, res) {
+    t.ifError(err);
+    t.ok(res);
+    t.equal(res.status, 0);
+    t.end();
+  });
+});
+
+
 test('modify DN new RDN only', function(t) {
   client.modifyDN('cn=old, ' + SUFFIX, 'cn=new', function(err, res) {
     t.ifError(err);
@@ -541,8 +558,27 @@ test('GH-24 attribute selection of *', function(t) {
 });
 
 
+test('abandon (GH-27)', function(t) {
+  client.abandon(401876543, function(err) {
+    t.ifError(err);
+    t.end();
+  });
+});
+
+
+test('unbind and reconnect (GH-30)', function(t) {
+  client.unbind(function(err) {
+    t.ifError(err);
+    client.once('connect', function() {
+      t.end();
+    });
+    client.connect();
+  });
+});
+
 test('shutdown', function(t) {
-  client.unbind(function() {
+  client.unbind(function(err) {
+    t.ifError(err);
     server.on('close', function() {
       t.end();
     });
