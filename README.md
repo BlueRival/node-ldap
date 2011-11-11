@@ -1,4 +1,4 @@
-> This is the code of ldapjs 0.2.8 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.12.8. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.ldapjs makes the LDAP protocol a first class citizen in Node.js.
+> This is the code of ldapjs 0.3.0 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.13.0. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.ldapjs makes the LDAP protocol a first class citizen in Node.js.
 
 ## Usage
 
@@ -11,10 +11,10 @@ For full docs, head on over to <http://ldapjs.org>.
     server.search('dc=example', function(req, res, next) {
       var obj = {
         dn: req.dn.toString(),
-	attributes: {
-	  objectclass: ['organization', 'top'],
-	  o: 'example'
-	}
+        attributes: {
+          objectclass: ['organization', 'top'],
+              o: 'example'
+        }
       };
 
       if (req.filter.matches(obj.attributes))
