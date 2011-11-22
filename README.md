@@ -1,4 +1,4 @@
-> This is the code of ldapjs 0.3.2 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.13.2. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.ldapjs makes the LDAP protocol a first class citizen in Node.js.
+> This is the code of ldapjs 0.3.3 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.13.3. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.ldapjs makes the LDAP protocol a first class citizen in Node.js.
 
 ## Usage
 
