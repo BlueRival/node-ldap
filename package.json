@@ -1,7 +1,12 @@
 {
   "name": "ldap",
-  "version": "0.14.2",
+  "version": "0.14.3",
   "author": "Mark Cavage <mcavage@gmail.com>",
+  "contributors": [
+    "Mathieu Lecarme <mathieu@garambrogne.net>>",
+    "Trent Mick <trentm@gmail.com>",
+    "Yunong Xiao <yunong@joyent.com>"
+  ],
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
   "directories": {
@@ -12,7 +17,7 @@
     "node": ">=0.4"
   },
   "dependencies": {
-    "asn1": "0.1.10",
+    "asn1": "0.1.11",
     "buffertools": "1.0.6",
     "dtrace-provider": "0.0.3",
     "nopt": "1.0.10",
