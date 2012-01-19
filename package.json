@@ -1,11 +1,12 @@
 {
   "name": "ldap",
-  "version": "0.14.4",
+  "version": "0.14.5",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Mathieu Lecarme <mathieu@garambrogne.net>>",
     "Trent Mick <trentm@gmail.com>",
-    "Yunong Xiao <yunong@joyent.com>"
+    "Yunong Xiao <yunong@joyent.com>",
+    "Craig Baker"
   ],
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
