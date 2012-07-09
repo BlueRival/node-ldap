@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
@@ -16,15 +16,16 @@
     "lib": "./lib"
   },
   "engines": {
-    "node": ">=0.6"
+    "node": "~0.6"
   },
   "dependencies": {
     "asn1": "0.1.11",
-    "buffertools": "1.0.9",
-    "bunyan": "0.6.8",
-    "dtrace-provider": "0.0.7",
+    "assert-plus": "0.1.0",
+    "buffertools": "1.1.0",
+    "bunyan": "0.10.0",
+    "dtrace-provider": "0.0.9",
     "nopt": "1.0.10",
-    "pooling": "0.1.0"
+    "pooling": "0.2.1"
   },
   "repository": {
     "type": "git",
