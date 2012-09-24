@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.15.6",
+  "version": "0.15.7",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
@@ -25,7 +25,7 @@
     "bunyan": "0.14.0",
     "dtrace-provider": "0.2.1",
     "nopt": "1.0.10",
-    "pooling": "0.3.1"
+    "pooling": "0.3.2"
   },
   "repository": {
     "type": "git",
