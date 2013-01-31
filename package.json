@@ -1,13 +1,14 @@
 {
   "name": "ldap",
-  "version": "0.15.8",
+  "version": "0.16.0",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
     "Austin King <shout@ozten.com>",
     "Mathieu Lecarme <mathieu@garambrogne.net>>",
     "Trent Mick <trentm@gmail.com>",
-    "Yunong Xiao <yunong@joyent.com>"
+    "Yunong Xiao <yunong@joyent.com>",
+    "Denis Vuyka <denis.vuyka@gmail.com>"
   ],
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
@@ -16,7 +17,7 @@
     "lib": "./lib"
   },
   "engines": {
-    "node": ">=0.6"
+    "node": ">=0.8"
   },
   "dependencies": {
     "asn1": "0.1.11",
