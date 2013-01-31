@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
