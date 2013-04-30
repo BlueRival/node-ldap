@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.16.2",
+  "version": "0.16.3",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
@@ -8,7 +8,8 @@
     "Mathieu Lecarme <mathieu@garambrogne.net>>",
     "Trent Mick <trentm@gmail.com>",
     "Yunong Xiao <yunong@joyent.com>",
-    "Denis Vuyka <denis.vuyka@gmail.com>"
+    "Denis Vuyka <denis.vuyka@gmail.com>",
+    "Pedro Palazón <kusorbox@gmail.com>"
   ],
   "description": "LDAP client and server APIs",
   "main": "lib/index.js",
@@ -23,10 +24,10 @@
     "asn1": "0.1.11",
     "assert-plus": "0.1.2",
     "buffertools": "1.1.0",
-    "bunyan": "0.18.2",
+    "bunyan": "0.21.1",
     "dtrace-provider": "0.2.8",
     "nopt": "2.1.1",
-    "pooling": "0.4.1"
+    "pooling": "0.4.4"
   },
   "repository": {
     "type": "git",
