@@ -1,4 +1,11 @@
-> This is the code of ldapjs 0.6.3 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.16.3. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.ldapjs makes the LDAP protocol a first class citizen in Node.js.
+> This is the code of ldapjs 0.7.0 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.17.0. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# Ldapjs
+
+[!['Build status'][travis_image_url]][travis_page_url]
+
+[travis_image_url]: https://api.travis-ci.org/mcavage/node-ldapjs.png
+[travis_page_url]: https://travis-ci.org/mcavage/node-ldapjs
+
+ldapjs makes the LDAP protocol a first class citizen in Node.js.
 
 ## Usage
 
