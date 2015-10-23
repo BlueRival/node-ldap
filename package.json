@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.18.0",
+  "version": "0.20.0",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
@@ -10,9 +10,11 @@
     "Yunong Xiao <yunong@joyent.com>",
     "Denis Vuyka <denis.vuyka@gmail.com>",
     "Pedro Palazón <kusorbox@gmail.com>",
-    "Patrick Mooney <patrick.f.mooney@gmail.com>"
+    "Patrick Mooney <patrick.f.mooney@gmail.com>",
+    "Matt Simerson <matt@tnpi.net>"
   ],
   "description": "LDAP client and server APIs",
+  "license": "MIT",
   "main": "lib/index.js",
   "directories": {
     "bin": "./bin",
@@ -22,13 +24,15 @@
     "node": ">=0.8"
   },
   "dependencies": {
-    "asn1": "0.2.1",
+    "asn1": "0.2.3",
     "assert-plus": "0.1.5",
-    "bunyan": "1.8.1",
-    "dashdash": "1.6.0",
-    "backoff": "2.4.0",
-    "once": "1.3.0",
-    "vasync": "1.5.0"
+    "bunyan": "1.5.1",
+    "dashdash": "1.10.1",
+    "backoff": "2.4.1",
+    "ldap-filter": "0.2.2",
+    "once": "1.3.2",
+    "vasync": "1.6.3",
+    "verror": "1.6.0"
   },
   "optionalDependencies": {
     "dtrace-provider": "0.6.0"
