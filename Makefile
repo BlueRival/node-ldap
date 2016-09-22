@@ -33,7 +33,7 @@ DOC_FILES	 =	client.md	\
                         persistent_search.md    \
                         server.md
 
-JS_FILES	:= $(shell find lib test -name '*.js')
+JS_FILES	:= $(shell find lib test -name '*.js') $(shell find bin -name 'ldapjs-*')
 JSL_CONF_NODE	 = tools/jsl.node.conf
 JSL_FILES_NODE   = $(JS_FILES)
 JSSTYLE_FILES	 = $(JS_FILES)
@@ -58,6 +58,8 @@ CLEAN_FILES += $(TAP) ./node_modules/tap
 test: $(TAP)
 	$(TAP) test/*.test.js
 	$(TAP) test/filters/*.test.js
+	$(TAP) test/controls/*.test.js
+	$(TAP) test/messages/*.test.js
 
 include ./tools/mk/Makefile.deps
 include ./tools/mk/Makefile.targ

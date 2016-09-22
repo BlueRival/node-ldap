@@ -1,4 +1,4 @@
-> This is the code of ldapjs 0.7.1 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.17.1. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# Ldapjs
+> This is the code of ldapjs 0.8.0 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.18.0. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# Ldapjs
 
 [!['Build status'][travis_image_url]][travis_page_url]
 
