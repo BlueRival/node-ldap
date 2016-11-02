@@ -39,6 +39,15 @@ test('new with args', function (t) {
   t.equal(attr.vals[0], 'foo');
   t.equal(attr.vals[1], 'bar');
   t.equal(attr.vals[2], 'baz');
+  t.throws(function () {
+    attr = new Attribute('not an object');
+  });
+  t.throws(function () {
+    var typeThatIsNotAString = 1;
+    attr = new Attribute({
+      type: typeThatIsNotAString
+    });
+  });
   t.end();
 });
 
@@ -81,6 +90,32 @@ test('parse', function (t) {
   t.end();
 });
 
+test('parse - without 0x31', function (t) {
+  var ber = new BerWriter;
+  ber.startSequence();
+  ber.writeString('sn');
+  ber.endSequence();
+
+  var attr = new Attribute;
+  t.ok(attr);
+  t.ok(attr.parse(new BerReader(ber.buffer)));
+
+  t.equal(attr.type, 'sn');
+  t.equal(attr.vals.length, 0);
+
+  t.end();
+});
+
+test('toString', function (t) {
+  var attr = new Attribute({
+    type: 'foobar',
+    vals: ['asdf']
+  });
+  var expected = attr.toString();
+  var actual = JSON.stringify(attr.json);
+  t.equal(actual, expected);
+  t.end();
+});
 
 test('isAttribute', function (t) {
   var isA = Attribute.isAttribute;
@@ -118,6 +153,15 @@ test('compare', function (t) {
     type: 'foo',
     vals: ['bar']
   });
+  var notAnAttribute = 'this is not an attribute';
+
+  t.throws(function () {
+    comp(a, notAnAttribute);
+  });
+  t.throws(function () {
+    comp(notAnAttribute, b);
+  });
+
   t.equal(comp(a, b), 0);
 
   // Different types
