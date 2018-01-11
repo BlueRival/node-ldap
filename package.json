@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.20.1",
+  "version": "0.20.2",
   "author": "Mark Cavage <mcavage@gmail.com>",
   "contributors": [
     "Craig Baker",
@@ -35,7 +35,7 @@
     "verror": "^1.8.1"
   },
   "optionalDependencies": {
-    "dtrace-provider": "^0.7.0"
+    "dtrace-provider": "~0.8"
   },
   "repository": {
     "type": "git",
