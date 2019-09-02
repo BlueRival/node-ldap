@@ -1,9 +1,7 @@
-> This is the code of ldapjs 1.0.2 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.20.2. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
+> This is the code of ldapjs 2.0.0-pre.1 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.30.0-pre.1. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
 
-[!['Build status'][travis_image_url]][travis_page_url]
-
-[travis_image_url]: https://api.travis-ci.org/mcavage/node-ldapjs.svg
-[travis_page_url]: https://travis-ci.org/mcavage/node-ldapjs
+[![Build Status](https://travis-ci.org/ldapjs/node-ldapjs.svg)](https://travis-ci.org/ldapjs/node-ldapjs)
+[![Coverage Status](https://coveralls.io/repos/github/ldapjs/node-ldapjs/badge.svg?branch=ci-cleanup)](https://coveralls.io/github/ldapjs/node-ldapjs?branch=ci-cleanup)
 
 LDAPjs makes the LDAP protocol a first class citizen in Node.js.
 
@@ -45,10 +43,12 @@ client on your system:
 
     npm install ldapjs
 
+DTrace support is included in ldapjs. To enable it, `npm install dtrace-provider`.
+
 ## License
 
 MIT.
 
 ## Bugs
 
-See <https://github.com/mcavage/node-ldapjs/issues>.
+See <https://github.com/ldapjs/node-ldapjs/issues>.
