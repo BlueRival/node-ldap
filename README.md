@@ -1,7 +1,7 @@
-> This is the code of ldapjs 2.0.0-pre.1 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.30.0-pre.1. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
+> This is the code of ldapjs 2.0.0-pre.2 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.30.0-pre.2. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
 
-[![Build Status](https://travis-ci.org/ldapjs/node-ldapjs.svg)](https://travis-ci.org/ldapjs/node-ldapjs)
-[![Coverage Status](https://coveralls.io/repos/github/ldapjs/node-ldapjs/badge.svg?branch=ci-cleanup)](https://coveralls.io/github/ldapjs/node-ldapjs?branch=ci-cleanup)
+[![Build Status](https://github.com/ldapjs/node-ldapjs/workflows/.github/workflows/main.yml/badge.svg)]
+[![Coverage Status](https://coveralls.io/repos/github/ldapjs/node-ldapjs/badge.svg)]
 
 LDAPjs makes the LDAP protocol a first class citizen in Node.js.
 
