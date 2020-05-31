@@ -5,6 +5,7 @@ const assert = require('assert')
 const tap = require('tap')
 const uuid = require('uuid')
 const vasync = require('vasync')
+const getPort = require('get-port')
 const { getSock } = require('./utils')
 const ldap = require('../lib')
 const { Attribute, Change } = ldap
@@ -700,6 +701,25 @@ tap.test('search basic', function (t) {
       t.equal(gotEntry, 2)
       t.end()
     })
+  })
+})
+
+tap.test('GH-602 search basic with delayed event listener binding', function (t) {
+  t.context.client.search('cn=test, ' + SUFFIX, '(objectclass=*)', function (err, res) {
+    t.error(err)
+    setTimeout(() => {
+      let gotEntry = 0
+      res.on('searchEntry', function (entry) {
+        gotEntry++
+      })
+      res.on('error', function (err) {
+        t.fail(err)
+      })
+      res.on('end', function (res) {
+        t.equal(gotEntry, 2)
+        t.end()
+      })
+    }, 100)
   })
 })
 
@@ -1476,40 +1496,44 @@ tap.test('resultError handling', function (t) {
 })
 
 tap.test('connection refused', function (t) {
-  const client = ldap.createClient({
-    url: 'ldap://0.0.0.0'
-  })
+  getPort().then(function (unusedPortNumber) {
+    const client = ldap.createClient({
+      url: `ldap://0.0.0.0:${unusedPortNumber}`
+    })
 
-  client.bind('cn=root', 'secret', function (err, res) {
-    t.true(err)
-    t.type(err, Error)
-    t.equals(err.code, 'ECONNREFUSED')
-    t.false(res)
-    t.end()
+    client.bind('cn=root', 'secret', function (err, res) {
+      t.true(err)
+      t.type(err, Error)
+      t.equals(err.code, 'ECONNREFUSED')
+      t.false(res)
+      t.end()
+    })
   })
 })
 
 tap.test('connection timeout', function (t) {
-  const client = ldap.createClient({
-    url: 'ldap://example.org',
-    connectTimeout: 1,
-    timeout: 1
-  })
+  getPort().then(function (unusedPortNumber) {
+    const client = ldap.createClient({
+      url: `ldap://example.org:${unusedPortNumber}`,
+      connectTimeout: 1,
+      timeout: 1
+    })
 
-  var done = false
+    var done = false
 
-  setTimeout(function () {
-    if (!done) {
-      throw new Error('LDAPJS waited for the server for too long')
-    }
-  }, 2000)
+    setTimeout(function () {
+      if (!done) {
+        throw new Error('LDAPJS waited for the server for too long')
+      }
+    }, 2000)
 
-  client.bind('cn=root', 'secret', function (err, res) {
-    t.true(err)
-    t.type(err, Error)
-    t.equals(err.message, 'connection timeout')
-    done = true
-    t.false(res)
-    t.end()
+    client.bind('cn=root', 'secret', function (err, res) {
+      t.true(err)
+      t.type(err, Error)
+      t.equals(err.message, 'connection timeout')
+      done = true
+      t.false(res)
+      t.end()
+    })
   })
 })
