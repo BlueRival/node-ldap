@@ -3,10 +3,9 @@
 const util = require('util')
 const assert = require('assert')
 const tap = require('tap')
-const uuid = require('uuid')
 const vasync = require('vasync')
 const getPort = require('get-port')
-const { getSock } = require('./utils')
+const { getSock, uuid } = require('./utils')
 const ldap = require('../lib')
 const { Attribute, Change } = ldap
 
@@ -683,7 +682,7 @@ tap.test('search basic', function (t) {
     res.on('searchEntry', function (entry) {
       t.ok(entry)
       t.ok(entry instanceof ldap.SearchEntry)
-      t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX)
+      t.equal(entry.dn.toString(), 'cn=test,' + SUFFIX)
       t.ok(entry.attributes)
       t.ok(entry.attributes.length)
       t.equal(entry.attributes[0].type, 'cn')
@@ -1119,7 +1118,7 @@ tap.test('GH-21 binary attributes', function (t) {
     res.on('searchEntry', function (entry) {
       t.ok(entry)
       t.ok(entry instanceof ldap.SearchEntry)
-      t.equal(entry.dn.toString(), 'cn=bin, ' + SUFFIX)
+      t.equal(entry.dn.toString(), 'cn=bin,' + SUFFIX)
       t.ok(entry.attributes)
       t.ok(entry.attributes.length)
       t.equal(entry.attributes[0].type, 'foo;binary')
@@ -1160,7 +1159,7 @@ tap.test('GH-23 case insensitive attribute filtering', function (t) {
     res.on('searchEntry', function (entry) {
       t.ok(entry)
       t.ok(entry instanceof ldap.SearchEntry)
-      t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX)
+      t.equal(entry.dn.toString(), 'cn=test,' + SUFFIX)
       t.ok(entry.attributes)
       t.ok(entry.attributes.length)
       t.equal(entry.attributes[0].type, 'cn')
@@ -1192,7 +1191,7 @@ tap.test('GH-24 attribute selection of *', function (t) {
     res.on('searchEntry', function (entry) {
       t.ok(entry)
       t.ok(entry instanceof ldap.SearchEntry)
-      t.equal(entry.dn.toString(), 'cn=test, ' + SUFFIX)
+      t.equal(entry.dn.toString(), 'cn=test,' + SUFFIX)
       t.ok(entry.attributes)
       t.ok(entry.attributes.length)
       t.equal(entry.attributes[0].type, 'cn')
