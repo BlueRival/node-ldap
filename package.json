@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.32.3",
+  "version": "0.32.4",
   "originalAuthor": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "license": "MIT",
@@ -23,7 +23,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "npm run lint && npm run test"
+      "pre-commit": "npm run lint:ci && npm run test"
     }
   },
   "repository": {

@@ -1,12 +1,15 @@
 ---
 title: Client API | ldapjs
-markdown2extras: tables
 ---
 
 # ldapjs Client API
 
+<div class="intro">
+
 This document covers the ldapjs client API and assumes that you are familiar
 with LDAP. If you're not, read the [guide](guide.html) first.
+
+</div>
 
 # Create a client
 
@@ -16,6 +19,10 @@ The code to create a new client looks like:
     var client = ldap.createClient({
       url: ['ldap://127.0.0.1:1389', 'ldap://127.0.0.2:1389']
     });
+
+    client.on('error', (err) => {
+      // handle connection error
+    })
 
 You can use `ldap://` or `ldaps://`; the latter would connect over SSL (note
 that this will not use the LDAP TLS extended operation, but literally an SSL
@@ -67,6 +74,25 @@ more sophisticated control, you can provide an Object with the properties
 `failAfter` (default: `Infinity`).
 After the reconnect you maybe need to [bind](#bind) again.
 
+## Client events
+
+The client is an `EventEmitter` and can emit the following events:
+
+|Event          |Description                                               |
+|---------------|----------------------------------------------------------|
+|error          |General error                                             |
+|connectRefused |Server refused connection. Most likely bad authentication |
+|connectTimeout |Server timeout                                            |
+|connectError   |Socket connection error                                   |
+|setupError     |Setup error after successful connection                   |
+|socketTimeout  |Socket timeout                                            |
+|resultError    |Search result error                                       |
+|timeout        |Search result timeout                                     |
+|destroy        |After client is disconnected                              |
+|end            |Socket end event                                          |
+|close          |Socket closed                                             |
+|connect        |Client connected                                          |
+|idle           |Idle timeout reached                                      |
 
 ## Common patterns
 
@@ -297,7 +323,7 @@ Now our filter is actually three LDAP filters.  We have an `and` filter (single
 amp `&`), an `equality` filter `(the l=Seattle)`, and a `substring` filter.
 Substrings are wildcard filters. They use `*` as the wildcard. You can put more
 than one wildcard for a given string. For example you could do `(email=*@*bar.com)`
-to match any email of @bar.com or its subdomains like "example@foo.bar.com".
+to match any email of @bar.com or its subdomains like `"example@foo.bar.com"`.
 
 Now, let's say we also want to set our filter to include a
 specification that either the employeeType *not* be a manager nor a secretary:

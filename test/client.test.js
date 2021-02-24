@@ -79,7 +79,7 @@ tap.beforeEach((done, t) => {
     }, 250)
   })
 
-  server.search('dc=timeout', function (req, res, next) {
+  server.search('dc=timeout', function () {
     // Cause the client to timeout by not sending a response.
   })
 
@@ -367,7 +367,7 @@ tap.test('createClient', t => {
     )
   })
 
-  tap.test('exception from bad createClient parameter (issue #418)', t => {
+  t.test('exception from bad createClient parameter (issue #418)', t => {
     try {
       // This port number is totally invalid. It will cause the URL parser
       // to throw an exception that should be caught.
@@ -387,6 +387,9 @@ tap.test('createClient', t => {
         ],
         connectTimeout: 1
       })
+      client.on('connectTimeout', () => {})
+      client.on('connectError', () => {})
+      client.on('connectRefused', () => {})
 
       t.equal(client.urls.length, 2)
     })
@@ -721,13 +724,13 @@ tap.test('GH-602 search basic with delayed event listener binding', function (t)
     t.error(err)
     setTimeout(() => {
       let gotEntry = 0
-      res.on('searchEntry', function (entry) {
+      res.on('searchEntry', function () {
         gotEntry++
       })
       res.on('error', function (err) {
         t.fail(err)
       })
-      res.on('end', function (res) {
+      res.on('end', function () {
         t.equal(gotEntry, 2)
         t.end()
       })
@@ -751,7 +754,7 @@ tap.test('search sizeLimit', function (t) {
     t.context.client.search('cn=sizelimit', { sizeLimit: limit }, function (err, res) {
       t2.error(err)
       let count = 0
-      res.on('searchEntry', function (entry) {
+      res.on('searchEntry', function () {
         count++
       })
       res.on('end', function () {
@@ -991,7 +994,7 @@ tap.test('search - sssvlv', { timeout: 10000 }, function (t) {
         count++
       })
       res.on('error', (err) => t2.error(err))
-      res.on('end', function (result) {
+      res.on('end', function () {
         t2.equals(count, 10)
         t2.end()
       })
@@ -1033,7 +1036,7 @@ tap.test('search - sssvlv', { timeout: 10000 }, function (t) {
         count++
       })
       res.on('error', (err) => t2.error(err))
-      res.on('end', function (result) {
+      res.on('end', function () {
         t2.equals(count, 10)
         t2.end()
       })
@@ -1048,7 +1051,7 @@ tap.test('search referral', function (t) {
     t.ok(res)
     let gotEntry = 0
     let gotReferral = false
-    res.on('searchEntry', function (entry) {
+    res.on('searchEntry', function () {
       gotEntry++
     })
     res.on('searchReference', function (referral) {
@@ -1261,7 +1264,7 @@ tap.test('setup action', function (t) {
     socketPath: t.context.socketPath
   })
   setupClient.on('setup', function (clt, cb) {
-    clt.bind(BIND_DN, BIND_PW, function (err, res) {
+    clt.bind(BIND_DN, BIND_PW, function (err) {
       t.error(err)
       cb(err)
     })
@@ -1283,7 +1286,7 @@ tap.test('setup reconnect', function (t) {
     reconnect: true
   })
   rClient.on('setup', function (clt, cb) {
-    clt.bind(BIND_DN, BIND_PW, function (err, res) {
+    clt.bind(BIND_DN, BIND_PW, function (err) {
       t.error(err)
       cb(err)
     })
@@ -1402,7 +1405,7 @@ tap.test('reconnect on server close', function (t) {
     reconnect: true
   })
   clt.on('setup', function (sclt, cb) {
-    sclt.bind(BIND_DN, BIND_PW, function (err, res) {
+    sclt.bind(BIND_DN, BIND_PW, function (err) {
       t.error(err)
       cb(err)
     })
@@ -1426,7 +1429,7 @@ tap.test('no auto-reconnect on unbind', function (t) {
     reconnect: true
   })
   clt.on('setup', function (sclt, cb) {
-    sclt.bind(BIND_DN, BIND_PW, function (err, res) {
+    sclt.bind(BIND_DN, BIND_PW, function (err) {
       t.error(err)
       cb(err)
     })
@@ -1513,6 +1516,8 @@ tap.test('connection refused', function (t) {
       url: `ldap://0.0.0.0:${unusedPortNumber}`
     })
 
+    client.on('connectRefused', () => {})
+
     client.bind('cn=root', 'secret', function (err, res) {
       t.true(err)
       t.type(err, Error)
@@ -1531,6 +1536,8 @@ tap.test('connection timeout', function (t) {
       timeout: 1
     })
 
+    client.on('connectTimeout', () => {})
+
     let done = false
 
     setTimeout(function () {
@@ -1548,4 +1555,98 @@ tap.test('connection timeout', function (t) {
       t.end()
     })
   })
+})
+
+tap.only('emitError', function (t) {
+  t.test('connectTimeout', function (t) {
+    getPort().then(function (unusedPortNumber) {
+      const client = ldap.createClient({
+        url: `ldap://example.org:${unusedPortNumber}`,
+        connectTimeout: 1,
+        timeout: 1
+      })
+
+      const timeout = setTimeout(function () {
+        throw new Error('LDAPJS waited for the server for too long')
+      }, 2000)
+
+      client.on('error', (err) => {
+        t.fail(err)
+      })
+      client.on('connectTimeout', (err) => {
+        t.true(err)
+        t.type(err, Error)
+        t.equals(err.message, 'connection timeout')
+        clearTimeout(timeout)
+        t.end()
+      })
+
+      client.bind('cn=root', 'secret', () => {})
+    })
+  })
+
+  t.test('connectTimeout to error', function (t) {
+    getPort().then(function (unusedPortNumber) {
+      const client = ldap.createClient({
+        url: `ldap://example.org:${unusedPortNumber}`,
+        connectTimeout: 1,
+        timeout: 1
+      })
+
+      const timeout = setTimeout(function () {
+        throw new Error('LDAPJS waited for the server for too long')
+      }, 2000)
+
+      client.on('error', (err) => {
+        t.true(err)
+        t.type(err, Error)
+        t.equals(err.message, 'connectTimeout: connection timeout')
+        clearTimeout(timeout)
+        t.end()
+      })
+
+      client.bind('cn=root', 'secret', () => {})
+    })
+  })
+
+  t.test('connectRefused', function (t) {
+    getPort().then(function (unusedPortNumber) {
+      const client = ldap.createClient({
+        url: `ldap://0.0.0.0:${unusedPortNumber}`
+      })
+
+      client.on('error', (err) => {
+        t.fail(err)
+      })
+      client.on('connectRefused', (err) => {
+        t.true(err)
+        t.type(err, Error)
+        t.equals(err.message, `connect ECONNREFUSED 0.0.0.0:${unusedPortNumber}`)
+        t.equals(err.code, 'ECONNREFUSED')
+        t.end()
+      })
+
+      client.bind('cn=root', 'secret', () => {})
+    })
+  })
+
+  t.test('connectRefused to error', function (t) {
+    getPort().then(function (unusedPortNumber) {
+      const client = ldap.createClient({
+        url: `ldap://0.0.0.0:${unusedPortNumber}`
+      })
+
+      client.on('error', (err) => {
+        t.true(err)
+        t.type(err, Error)
+        t.equals(err.message, `connectRefused: connect ECONNREFUSED 0.0.0.0:${unusedPortNumber}`)
+        t.equals(err.code, 'ECONNREFUSED')
+        t.end()
+      })
+
+      client.bind('cn=root', 'secret', () => {})
+    })
+  })
+
+  t.end()
 })
