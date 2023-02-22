@@ -1,4 +1,4 @@
-> This is the code of ldapjs 2.3.3 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.33.3. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
+> This is the code of ldapjs 3.0.0 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.40.0. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
 
 [![Build Status](https://github.com/ldapjs/node-ldapjs/workflows/Lint%20And%20Test/badge.svg)](https://github.com/ldapjs/node-ldapjs/actions)
 [![Coverage Status](https://coveralls.io/repos/github/ldapjs/node-ldapjs/badge.svg)](https://coveralls.io/github/ldapjs/node-ldapjs/)
@@ -42,8 +42,6 @@ client on your system:
 ## Installation
 
     npm install ldapjs
-
-DTrace support is included in ldapjs. To enable it, `npm install dtrace-provider`.
 
 ## License
 

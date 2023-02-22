@@ -1,31 +1,30 @@
 {
   "name": "ldap",
-  "version": "0.33.3",
+  "version": "0.40.0",
   "originalAuthor": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "license": "MIT",
   "main": "lib/index.js",
-  "directories": {
-    "lib": "./lib"
-  },
-  "engines": {
-    "node": ">=10.13.0"
-  },
   "dependencies": {
-    "abstract-logging": "^2.0.0",
-    "asn1": "^0.2.4",
+    "@ldapjs/asn1": "2.0.0",
+    "@ldapjs/attribute": "1.0.0",
+    "@ldapjs/change": "1.0.0",
+    "@ldapjs/controls": "2.0.0",
+    "@ldapjs/dn": "1.0.0",
+    "@ldapjs/filter": "2.0.0",
+    "@ldapjs/messages": "1.0.0",
+    "@ldapjs/protocol": "^1.2.1",
+    "abstract-logging": "^2.0.1",
     "assert-plus": "^1.0.0",
     "backoff": "^2.5.0",
-    "ldap-filter": "^0.3.3",
     "once": "^1.4.0",
-    "vasync": "^2.2.0",
-    "verror": "^1.8.1"
+    "vasync": "^2.2.1",
+    "verror": "^1.10.1"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run lint:ci && npm run test"
-    }
-  },
+  "pre-commit": [
+    "lint:ci",
+    "test"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BlueRival/node-ldap.git"
