@@ -1,6 +1,6 @@
 {
   "name": "ldap",
-  "version": "0.40.6",
+  "version": "0.40.7",
   "originalAuthor": "Mark Cavage <mcavage@gmail.com>",
   "description": "LDAP client and server APIs",
   "license": "MIT",
