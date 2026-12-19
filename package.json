@@ -1,8 +1,8 @@
 {
   "name": "ldap",
-  "version": "0.40.7",
+  "version": "0.41.0",
   "originalAuthor": "Mark Cavage <mcavage@gmail.com>",
-  "description": "LDAP client and server APIs",
+  "description": "LDAP client and server for Node.js. Version 0 is ending; 1.0.0, a TypeScript rebuild, is coming soon.",
   "license": "MIT",
   "main": "lib/index.js",
   "dependencies": {

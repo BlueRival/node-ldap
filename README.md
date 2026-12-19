@@ -1,71 +1,107 @@
-> This is the code of ldapjs 3.0.7 (https://github.com/ldapjs/node-ldapjs), republished as ldap 0.40.7. Version 0 of ldap is ending; version 1.0.0 is a rebuild. See https://github.com/BlueRival/node-ldap.# LDAPjs
+# ldap
 
-[![Build Status](https://github.com/ldapjs/node-ldapjs/workflows/Lint%20And%20Test/badge.svg)](https://github.com/ldapjs/node-ldapjs/actions)
-[![Coverage Status](https://coveralls.io/repos/github/ldapjs/node-ldapjs/badge.svg)](https://coveralls.io/github/ldapjs/node-ldapjs/)
+LDAP for Node.js.
 
-LDAPjs makes the LDAP protocol a first class citizen in Node.js.
+## Version 0 is ending
 
-## Usage
+- Version 0.41.0 is the last 0.x release. There will be no more 0.x releases and no fixes to them.
+- Version 1.0.0 is coming soon. It is a rebuild in TypeScript, with a new API: a client, a server, and a generator of typed interfaces for a directory you do not own.
+- Code written for 0.x will not work with 1.0.0 unchanged.
 
-For full docs, head on over to <http://ldapjs.org>.
+## What the 0.x versions are
 
-```javascript
-var ldap = require('ldapjs');
+Every 0.x version is the code of a version of ldapjs (https://github.com/ldapjs/node-ldapjs), published again under a new number. ldapjs is archived and no longer maintained. The 0.x versions are experimental: they are kept for people who still use them, and any of them may break code written for another.
 
-var server = ldap.createServer();
+The ldap number is `0.<10 x (ldapjs major + 1) + ldapjs minor>.<ldapjs patch>`. Version 0.41.0 is the code of ldapjs 3.0.7 with this README.
 
-server.search('dc=example', function(req, res, next) {
-  var obj = {
-    dn: req.dn.toString(),
-    attributes: {
-      objectclass: ['organization', 'top'],
-      o: 'example'
-    }
-  };
+| ldap | ldapjs |
+|---|---|
+| 0.11.0 | 0.1.0 |
+| 0.11.1 | 0.1.1 |
+| 0.11.2 | 0.1.2 |
+| 0.11.3 | 0.1.3 |
+| 0.11.4 | 0.1.4 |
+| 0.11.5 | 0.1.5 |
+| 0.11.6 | 0.1.6 |
+| 0.11.7 | 0.1.7 |
+| 0.11.8 | 0.1.8 |
+| 0.11.9 | 0.1.9 |
+| 0.12.0 | 0.2.0 |
+| 0.12.1 | 0.2.1 |
+| 0.12.2 | 0.2.2 |
+| 0.12.3 | 0.2.3 |
+| 0.12.4 | 0.2.4 |
+| 0.12.5 | 0.2.5 |
+| 0.12.6 | 0.2.6 |
+| 0.12.7 | 0.2.7 |
+| 0.12.8 | 0.2.8 |
+| 0.13.0 | 0.3.0 |
+| 0.13.1 | 0.3.1 |
+| 0.13.2 | 0.3.2 |
+| 0.13.3 | 0.3.3 |
+| 0.13.4 | 0.3.4 |
+| 0.13.5 | 0.3.5 |
+| 0.13.6 | 0.3.6 |
+| 0.14.0 | 0.4.0 |
+| 0.14.1 | 0.4.1 |
+| 0.14.2 | 0.4.2 |
+| 0.14.3 | 0.4.3 |
+| 0.14.4 | 0.4.4 |
+| 0.14.5 | 0.4.5 |
+| 0.14.6 | 0.4.6 |
+| 0.14.7 | 0.4.7 |
+| 0.14.8 | 0.4.8 |
+| 0.15.0 | 0.5.0 |
+| 0.15.1 | 0.5.1 |
+| 0.15.2 | 0.5.2 |
+| 0.15.3 | 0.5.3 |
+| 0.15.4 | 0.5.4 |
+| 0.15.5 | 0.5.5 |
+| 0.15.6 | 0.5.6 |
+| 0.15.7 | 0.5.7 |
+| 0.15.8 | 0.5.8 |
+| 0.16.0 | 0.6.0 |
+| 0.16.1 | 0.6.1 |
+| 0.16.2 | 0.6.2 |
+| 0.16.3 | 0.6.3 |
+| 0.17.0 | 0.7.0 |
+| 0.17.1 | 0.7.1 |
+| 0.18.0 | 0.8.0 |
+| 0.20.0 | 1.0.0 |
+| 0.20.1 | 1.0.1 |
+| 0.20.2 | 1.0.2 |
+| 0.30.0-pre.1 | 2.0.0-pre.1 |
+| 0.30.0-pre.2 | 2.0.0-pre.2 |
+| 0.30.0-pre.3 | 2.0.0-pre.3 |
+| 0.30.0-pre.4 | 2.0.0-pre.4 |
+| 0.30.0-pre.5 | 2.0.0-pre.5 |
+| 0.30.0 | 2.0.0 |
+| 0.31.0 | 2.1.0 |
+| 0.31.1 | 2.1.1 |
+| 0.32.0 | 2.2.0 |
+| 0.32.1 | 2.2.1 |
+| 0.32.2 | 2.2.2 |
+| 0.32.3 | 2.2.3 |
+| 0.32.4 | 2.2.4 |
+| 0.33.0 | 2.3.0 |
+| 0.33.1 | 2.3.1 |
+| 0.33.2 | 2.3.2 |
+| 0.33.3 | 2.3.3 |
+| 0.40.0 | 3.0.0 |
+| 0.40.1 | 3.0.1 |
+| 0.40.2 | 3.0.2 |
+| 0.40.3 | 3.0.3 |
+| 0.40.4 | 3.0.4 |
+| 0.40.5 | 3.0.5 |
+| 0.40.6 | 3.0.6 |
+| 0.40.7 | 3.0.7 |
 
-  if (req.filter.matches(obj.attributes))
-  res.send(obj);
+## Links
 
-  res.end();
-});
-
-server.listen(1389, function() {
-  console.log('ldapjs listening at ' + server.url);
-});
-```
-
-To run that, assuming you've got the [OpenLDAP](http://www.openldap.org/)
-client on your system:
-
-    ldapsearch -H ldap://localhost:1389 -x -b dc=example objectclass=*
-
-## Installation
-
-    npm install ldapjs
-
-## Node.js Version Support
-
-As of `ldapjs@3` we only support the active Node.js LTS releases.
-See [https://github.com/nodejs/release#release-schedule][schedule] for the LTS
-release schedule.
-
-For a definitive list of Node.js version we support, see the version matrix
-we test against in our [CI configuration][ci-config].
-
-Note: given the release date of `ldapjs@3`, and the short window of time that
-Node.js v14 had remaining on its LTS window, we opted to not support Node.js
-v14 with `ldapjs@3` (we released late February 2023 and v14 goes into
-maintenance in late April 2023). Also, Node.js v14 will be end-of-life (EOL) on
-September 11, 2023; this is a very shortened EOL timeline and makes it even
-more reasonable to not support it at this point.
-
-[schedule]: https://github.com/nodejs/release#release-schedule
-[ci-config]: https://github.com/ldapjs/node-ldapjs/blob/master/.github/workflows/main.yml
+- Home page: https://bluerival.com/oss/ldap
+- Source: https://github.com/BlueRival/node-ldap
+- Issues: https://github.com/BlueRival/node-ldap/issues
 
 ## License
 
-MIT.
-
-## Bugs
-
-See <https://github.com/ldapjs/node-ldapjs/issues>.
+MIT. The 0.x code is copyright its ldapjs authors; see LICENSE.
