@@ -1,4 +1,4 @@
-// Tests of release-check.sh, with gh mocked. Run: node --test .github/release-check/
+// Tests of release-check.sh, with gh mocked. Run: node --test .github/release-check/release-check.test.mjs
 // The mock answers `gh api <path> [--jq <filter>]` from a table of paths: a path that is not in
 // the table fails like a 404, and a filter is applied with jq, as gh applies it.
 import { test } from 'node:test';

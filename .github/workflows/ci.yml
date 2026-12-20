@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
-      - run: node --test .github/release-check/
+      - run: node --test .github/release-check/release-check.test.mjs

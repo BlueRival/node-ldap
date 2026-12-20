@@ -18,7 +18,7 @@ looks like. A security problem is reported privately, as `SECURITY.md` says.
 - Node.js 26 for development (`.nvmrc`).
 - The 0.x code has ldapjs's own tests in `test/` and `test-integration/`, written for tap. The package has no
   scripts, and nothing in this repository runs those tests.
-- The release check has its own tests: `node --test .github/release-check/`.
+- The release check has its own tests: `node --test .github/release-check/release-check.test.mjs`.
 
 ## Opening a pull request
 
