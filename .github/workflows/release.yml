@@ -6,6 +6,9 @@ name: Release
 # A version with a prerelease part (1.0.0-alpha.0) goes to the npm tag next; any other
 # version goes to latest.
 #
+# A tag is released only when it is on the merge commit of a pull request into main, or
+# into main_v<major> for an older major line (the release check job).
+#
 # After the publish, a GitHub release is made for the tag. Its notes are the body of the
 # tagged commit's message.
 on:
@@ -22,8 +25,28 @@ concurrency:
   queue: max
 
 jobs:
+  # Checklist H8: only the merge commit of a pull request into main (or main_v<major>) is
+  # released. Every job that builds or publishes needs this one.
+  release-check:
+    name: The tag is a merged pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Release check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: sh .github/release-check/release-check.sh
+
   publish:
     name: Publish to npm
+    needs: release-check
     runs-on: ubuntu-latest
     permissions:
       contents: write
