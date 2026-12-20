@@ -15,6 +15,6 @@ Documentation, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, the templ
 the release workflow may change:
 
 1. Open an issue, or take an open one.
-2. Branch from `main`, make the change, and run the tests of what changed (`node --test .github/release-check/`
+2. Branch from `main`, make the change, and run the tests of what changed (`node --test .github/release-check/release-check.test.mjs`
    for the release check).
 3. Open a pull request with `Closes #<number>` and every section of the template filled in.
