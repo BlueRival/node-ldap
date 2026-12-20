@@ -1,0 +1,102 @@
+name: Release
+
+# A version tag publishes that version to npm. npm trusts this workflow file by name
+# (trusted publishing), so no npm token is stored anywhere.
+#
+# A version with a prerelease part (1.0.0-alpha.0) goes to the npm tag next; any other
+# version goes to latest.
+#
+# A tag is released only when it is on the merge commit of a pull request into main, or
+# into main_v<major> for an older major line (the release check job).
+#
+# After the publish, a GitHub release is made for the tag. Its notes are the body of the
+# tagged commit's message.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# One release at a time, in the order the tags were made.
+concurrency:
+  group: release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  # Checklist H8: only the merge commit of a pull request into main (or main_v<major>) is
+  # released. Every job that builds or publishes needs this one.
+  release-check:
+    name: The tag is a merged pull request
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Release check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: sh .github/release-check/release-check.sh
+
+  publish:
+    name: Publish to npm
+    needs: release-check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write # proves to npm and to Sigstore which workflow is publishing
+      attestations: write # stores the build provenance of the package
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: The tag is the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::Tag $TAG does not match the package version $version."
+            exit 1
+          fi
+      - name: npm tag for this version
+        id: npm-tag
+        run: |
+          case "$(node -p "require('./package.json').version")" in
+            *-*) echo "tag=next" >> "$GITHUB_OUTPUT" ;;
+            *) echo "tag=latest" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - run: npm pack
+      # Signs, with Sigstore, which workflow built the package from which commit (SLSA build
+      # provenance). Anyone can check it with
+      #   gh attestation verify ldap-<version>.tgz --repo BlueRival/node-ldap
+      - name: Build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ldap-*.tgz
+      - name: Publish that package
+        env:
+          NPM_TAG: ${{ steps.npm-tag.outputs.tag }}
+        run: npm publish --tag "$NPM_TAG" ./ldap-*.tgz
+      - name: GitHub release with the notes of the tagged commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          NPM_TAG: ${{ steps.npm-tag.outputs.tag }}
+        run: |
+          git log -1 --format=%b > "$RUNNER_TEMP/notes.md"
+          prerelease=false
+          if [ "$NPM_TAG" = next ]; then prerelease=true; fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$prerelease"
