@@ -1,0 +1,16 @@
+name: Feature request
+description: Something ldap should do that it does not do today.
+type: Feature
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need
+      description: The problem you want solved, in terms of your own code or directory.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. An API or behavior you have in mind.
