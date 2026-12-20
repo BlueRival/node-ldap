@@ -1,10 +1,22 @@
 {
   "name": "ldap",
   "version": "0.41.0",
-  "originalAuthor": "Mark Cavage <mcavage@gmail.com>",
+  "author": "Anthony Hildoer <anthony@bluerival.com>",
+  "contributors": [
+    "Mark Cavage <mcavage@gmail.com>"
+  ],
   "description": "LDAP client and server for Node.js. Version 0 is ending; 1.0.0, a TypeScript rebuild, is coming soon.",
   "license": "MIT",
   "main": "lib/index.js",
+  "files": [
+    "lib",
+    "CHANGES.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@ldapjs/asn1": "^2.0.0",
     "@ldapjs/attribute": "^1.0.0",
@@ -21,10 +33,6 @@
     "vasync": "^2.2.1",
     "verror": "^1.10.1"
   },
-  "pre-commit": [
-    "lint:ci",
-    "test"
-  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BlueRival/node-ldap.git"
