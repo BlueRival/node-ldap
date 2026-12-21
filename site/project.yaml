@@ -5,7 +5,7 @@ released: true
 categories: [access]
 mascot: golden-retriever
 tag_line: ldap is an LDAP client and server for Node.js.
-summary: ldap is an LDAP client and server for Node.js. Each 0.x version is the code of one ldapjs version, published again. Planned, with no date set: version 1.0.0, a rebuild in TypeScript.
+summary: ldap is an LDAP client and server for Node.js. Each 0.x version is the code of one ldapjs version, published again. Version 1.0.0, a rebuild in TypeScript, is planned, with no date set.
 repository: https://github.com/BlueRival/node-ldap
 license: MIT
 first_released: 2015
