@@ -5,7 +5,7 @@
 #   system can change whether it works.
 # - Operating system and processor, for the 0.x library (lib/): not tested here. lib/ uses net and tls, which
 #   could behave differently between systems, but the 0.x code is ldapjs's code, published again unchanged; it
-#   gets no fixes and no new tests (AGENTS.md, and the version 0 exception in the standard's maturity record).
+#   gets no fixes and no new tests (AGENTS.md).
 #   ldapjs's own CI ran its unit tests on Linux and Windows, on Node.js 16, 18 and 20 (.github/workflows/main.yml
 #   in https://github.com/ldapjs/node-ldapjs).
 # - Browsers: none. The package runs only on Node.js.
