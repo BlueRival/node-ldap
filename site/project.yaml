@@ -9,3 +9,5 @@ summary: ldap is an LDAP client and server for Node.js. The 0.x versions are the
 repository: https://github.com/BlueRival/node-ldap
 license: MIT
 first_released: 2015
+requirements:
+  Node.js: 22 or newer
