@@ -1,3 +1,16 @@
+# Test matrix decisions (standard F6). One entry per variation; Node.js lines follow F5.
+#
+# - Operating system and processor, for the release check: Linux x64 only. The release check
+#   (.github/release-check/release-check.sh) runs only in release.yml, on GitHub's ubuntu-latest runner, so no other
+#   system can change whether it works.
+# - Operating system and processor, for the 0.x library (lib/): not tested here. lib/ uses net and tls, which
+#   could behave differently between systems, but the 0.x code is ldapjs's code, published again unchanged; it
+#   gets no fixes and no new tests (AGENTS.md, and the version 0 exception in the standard's maturity record).
+#   ldapjs's own CI ran its unit tests on Linux and Windows, on Node.js 16, 18 and 20 (.github/workflows/main.yml
+#   in https://github.com/ldapjs/node-ldapjs).
+# - Browsers: none. The package runs only on Node.js.
+# - Node.js lines: 22, 24 and 26, the lines the Node.js project maintains (F5).
+
 name: CI
 
 on:
