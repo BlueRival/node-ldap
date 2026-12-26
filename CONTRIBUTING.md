@@ -30,7 +30,7 @@ looks like. A security problem is reported privately, as `SECURITY.md` says.
   do not notice; `minor` is a new feature that keeps existing code working; `major` is a change that can break
   existing code.
 - Anyone may open and review a pull request. Only an admin of the BlueRival organization decides what merges into
-  `main`, and the owners team reviews every change (`.github/CODEOWNERS`).
+  `main`, and the maintainers team reviews every change (`.github/CODEOWNERS`).
 
 ## Releases
 
