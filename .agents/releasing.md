@@ -9,3 +9,10 @@
 - A change to the release check comes with its tests: `node --test .github/release-check/release-check.test.mjs`.
 - The 80 tags v0.11.0 to v0.41.0 were pushed by hand before the release check and the tag ruleset existed. Each
   release commit has its ldapjs commit as second parent, and its message names the ldapjs version and links.
+- This repository was made again on 2026-12-26, because the first one used git's SHA-256 commit ids, which several tools
+  cannot read (#66). The first one is archived as https://github.com/BlueRival/node-ldap-bak and keeps the pull requests
+  up to #72. The files, authors, dates and messages of every commit and tag are the same in both.
+  - The npm provenance of the 0.x versions names commit ids of the first repository. Look them up in `node-ldap-bak`.
+  - npm ties a trusted publisher to the repository itself, not to its name
+    (https://docs.npmjs.com/trusted-publishers). Before the next release, a maintainer of the npm package removes the
+    trusted publisher of `ldap` and creates it again with the same values.
