@@ -1,6 +1,6 @@
 ## Search a directory
 
-The client binds as `cn=root`, then searches under `o=example` for entries whose `sn` is Smith. Each entry found arrives as a `searchEntry` event, and `end` gives the result code: 0 means success.
+The client binds as `cn=root`, then searches under `o=example` for entries whose `sn` is Smith. You get a `searchEntry` event for each match. The `end` event gives you the result code. A code of 0 means the search succeeded.
 
 ```javascript Example of an LDAP search
 const ldap = require('ldap');
