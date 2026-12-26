@@ -5,9 +5,7 @@
 [![CI](https://github.com/BlueRival/node-ldap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BlueRival/node-ldap/actions/workflows/ci.yml)
 [![Security](https://github.com/BlueRival/node-ldap/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/node-ldap/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/node-ldap/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/node-ldap)
-[![npm](https://img.shields.io/npm/v/ldap)](https://www.npmjs.com/package/ldap)
 [![Socket Badge](https://badge.socket.dev/npm/package/ldap)](https://badge.socket.dev/npm/package/ldap)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/BlueRival/node-ldap/blob/main/LICENSE)
 
 **An LDAP client and server for Node.js. Each 0.x version is the code of one ldapjs version, published again under a new number.**
 
