@@ -1,21 +1,21 @@
 ## Overview {#points}
 
-### Who it is for
+### When to use the client or server
 
-Node.js code that reads from or writes to an LDAP directory, such as OpenLDAP or Active Directory, and code that answers LDAP requests itself.
+Use the client when your Node.js app needs to read from or write to an LDAP directory such as OpenLDAP or Active Directory. Use the server when your app needs to answer LDAP requests.
 
 ### Client
 
-createClient connects to an LDAP server. The client binds, searches, adds, modifies, renames, compares and deletes entries.
+Call `createClient` to connect to an LDAP server. You can bind to the server, search the directory and add, modify, rename, compare or delete entries.
 
 ### Server
 
-createServer answers LDAP requests with handlers you write, the way a web framework answers routes. Your handlers decide what every request returns.
+Call `createServer` to set up an LDAP server. Then write a handler for each operation, much as you'd write one for a route in a web app. Your handlers decide what the server returns.
 
 ### The ldapjs code
 
-Each 0.x version is the code of one ldapjs version, published again under a new number. 0.41.0 is the code of ldapjs 3.0.7. ldapjs is archived and no longer maintained.
+The ldapjs project is archived and no longer maintained. Each 0.x release of ldap contains the code from one ldapjs release. For example, ldap 0.41.0 has the same code as ldapjs 3.0.7.
 
-### What comes next
+### Support and compatibility
 
-0.41.0 is the last 0.x release, and the 0.x code gets no fixes. Version 1.0.0 is planned: a rebuild in TypeScript with a new API. Code written for 0.x will not work with it unchanged.
+Version 0.41.0 is the last 0.x release. We won't issue fixes for 0.x. We plan to rebuild ldap in TypeScript for version 1.0.0. You'll need to change your 0.x code to use the new API.
