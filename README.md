@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/BlueRival/node-ldap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BlueRival/node-ldap/actions/workflows/ci.yml)
 [![Security](https://github.com/BlueRival/node-ldap/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/BlueRival/node-ldap/actions/workflows/security.yml)
+[![Quality Gate Status](https://sonarqube.us/api/project_badges/measure?project=BlueRival_node-ldap2&metric=alert_status)](https://sonarqube.us/summary/new_code?id=BlueRival_node-ldap2)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BlueRival/node-ldap/badge)](https://scorecard.dev/viewer/?uri=github.com/BlueRival/node-ldap)
 [![Socket Badge](https://badge.socket.dev/npm/package/ldap)](https://badge.socket.dev/npm/package/ldap)
 

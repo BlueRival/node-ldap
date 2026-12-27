@@ -18,6 +18,9 @@ badges:
   - text: Security
     picture: https://github.com/BlueRival/node-ldap/actions/workflows/security.yml/badge.svg?branch=main
     href: https://github.com/BlueRival/node-ldap/actions/workflows/security.yml
+  - text: Quality Gate Status
+    picture: https://sonarqube.us/api/project_badges/measure?project=BlueRival_node-ldap2&metric=alert_status
+    href: https://sonarqube.us/summary/new_code?id=BlueRival_node-ldap2
   - text: OpenSSF Scorecard
     picture: https://api.scorecard.dev/projects/github.com/BlueRival/node-ldap/badge
     href: https://scorecard.dev/viewer/?uri=github.com/BlueRival/node-ldap
