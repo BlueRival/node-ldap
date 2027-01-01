@@ -1,0 +1,51 @@
+name: Tag
+
+# When main moves to a version that has no tag yet, the release bot tags it, and the tag starts
+# release.yml. A change that keeps the version in package.json releases nothing.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One at a time, in the order of the merges.
+concurrency:
+  group: tag
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  tag:
+    name: Tag the version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Only the release bot may create a v* tag. A tag made with the workflow's own token would
+      # not start release.yml either.
+      - name: Bot token
+        id: bot
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          tag="v$(jq -r .version package.json)"
+          # An empty list when the tag does not exist; any other failure stops the job.
+          existing="$(gh api "repos/$REPO/git/matching-refs/tags/$tag" --jq ".[] | select(.ref == \"refs/tags/$tag\") | .ref")"
+          if [ -n "$existing" ]; then
+            echo "$tag is already released. This commit releases nothing."
+            exit 0
+          fi
+          gh api "repos/$REPO/git/refs" -f "ref=refs/tags/$tag" -f "sha=$SHA" --silent
+          echo "Tagged $SHA as $tag."
